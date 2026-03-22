@@ -1,0 +1,33 @@
+@use "sass:color"; // 1. Agregas esto al inicio
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.tabs{
+
+    @include m.tablet{
+        display: flex;
+    }
+
+    button{
+        background-color: v.$azul;
+        border: none;
+        padding: 1rem;
+        color: v.$blanco;
+        display: block;
+        width: 100%;
+        margin-bottom: 1rem;
+        font-weight: v.$bold;
+        text-transform: uppercase;
+        transition: background-color 300ms ease;
+
+        &:hover{
+            cursor: pointer;
+            background-color: color.adjust(v.$azul, $lightness: -30%);
+        }
+
+        &.actual{
+            background-color: v.$blanco;
+            color: v.$azul;
+        }
+    }
+}
